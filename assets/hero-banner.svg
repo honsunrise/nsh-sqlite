@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" fill="none">
+  <defs>
+    <!-- Base obsidian surface -->
+    <linearGradient id="bg-base" x1="0" y1="0" x2="1200" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d0f14"/>
+      <stop offset="55%" stop-color="#11141b"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
+    </linearGradient>
+
+    <!-- Subtle ambient glows -->
+    <radialGradient id="glow-lime" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 110) rotate(30) scale(420 260)">
+      <stop offset="0%" stop-color="#a9d63f" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#a9d63f" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#a9d63f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-blue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(780 340) rotate(0) scale(280 180)">
+      <stop offset="0%" stop-color="#4f86f7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4f86f7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-teal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 340) rotate(0) scale(260 180)">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Card fills -->
+    <linearGradient id="panel-bg" x1="600" y1="36" x2="600" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171b24" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#12151d" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <linearGradient id="icon-bg" x1="56" y1="74" x2="120" y2="138" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d222e"/>
+      <stop offset="100%" stop-color="#13161e"/>
+    </linearGradient>
+
+    <linearGradient id="lime-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c6ee64"/>
+      <stop offset="100%" stop-color="#8ec027"/>
+    </linearGradient>
+
+    <linearGradient id="sqlite-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2234"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+
+    <linearGradient id="turso-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15272b"/>
+      <stop offset="100%" stop-color="#111d21"/>
+    </linearGradient>
+
+    <!-- Fine architectural dot grid -->
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+
+    <radialGradient id="grid-fade" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </radialGradient>
+
+    <mask id="grid-mask">
+      <rect width="1200" height="440" fill="url(#grid-fade)"/>
+    </mask>
+
+    <clipPath id="frame-clip">
+      <rect width="1200" height="440" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <!-- Background -->
+    <rect width="1200" height="440" fill="url(#bg-base)"/>
+    <rect width="1200" height="440" fill="url(#dot-grid)" mask="url(#grid-mask)"/>
+    <rect width="1200" height="440" fill="url(#glow-lime)"/>
+    <rect width="1200" height="440" fill="url(#glow-blue)"/>
+    <rect width="1200" height="440" fill="url(#glow-teal)"/>
+
+    <!-- Subtle top highlight hairline -->
+    <line x1="24" y1="1" x2="1176" y2="1" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- ==================== LEFT COLUMN: IDENTITY ==================== -->
+
+    <!-- Eyebrow Pill -->
+    <g transform="translate(56, 48)">
+      <rect width="194" height="28" rx="14" fill="#181c24" stroke="#2c3342" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#a9d63f"/>
+      <text x="29" y="18" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">NATIVE SHELL · nshm</text>
+    </g>
+
+    <!-- Custom Squircle Emblem + Title -->
+    <g transform="translate(56, 98)">
+      <!-- Squircle -->
+      <rect width="64" height="64" rx="16" fill="url(#icon-bg)" stroke="#2e3545" stroke-width="1.2"/>
+      <rect x="1" y="1" width="62" height="62" rx="15" stroke="url(#lime-stroke)" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Database Cylinder Stack (Vector) -->
+      <!-- Bottom disk -->
+      <path d="M16 42.5 C16 46.5 23.2 49.5 32 49.5 C40.8 49.5 48 46.5 48 42.5 L48 35.5 C48 39.5 40.8 42.5 32 42.5 C23.2 42.5 16 39.5 16 35.5 Z" fill="#2dd4bf" fill-opacity="0.22" stroke="#2dd4bf" stroke-width="1.6"/>
+      <!-- Middle disk -->
+      <path d="M16 33.5 C16 37.5 23.2 40.5 32 40.5 C40.8 40.5 48 37.5 48 33.5 L48 26.5 C48 30.5 40.8 33.5 32 33.5 C23.2 33.5 16 30.5 16 26.5 Z" fill="#4f86f7" fill-opacity="0.24" stroke="#60a5fa" stroke-width="1.6"/>
+      <!-- Top cap -->
+      <ellipse cx="32" cy="22.5" rx="16" ry="6.2" fill="#a9d63f" fill-opacity="0.24" stroke="#a9d63f" stroke-width="1.8"/>
+      <path d="M16 22.5 L16 27 C16 30.6 23.2 33.4 32 33.4 C40.8 33.4 48 30.6 48 27 L48 22.5" stroke="#a9d63f" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Top highlight dot -->
+      <circle cx="32" cy="22.5" r="2.2" fill="#d9f99d"/>
+
+      <!-- Title -->
+      <text x="84" y="45" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">nsh-sqlite</text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="56" y="202" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400">
+      Embedded SQLite storage for Native Shell apps.
+    </text>
+    <text x="56" y="227" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500">
+      One identical TSX &amp; Rust API — two Cargo-selectable engines.
+    </text>
+
+    <!-- Feature Pills (2x2 clean grid) -->
+    <g transform="translate(56, 260)">
+      <!-- Row 1 -->
+      <rect x="0" y="0" width="146" height="34" rx="9" fill="#161a23" stroke="#283040" stroke-width="1"/>
+      <circle cx="16" cy="17" r="3.5" fill="#a9d63f"/>
+      <text x="28" y="21.5" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">WAL + Sync</text>
+
+      <rect x="158" y="0" width="156" height="34" rx="9" fill="#161a23" stroke="#283040" stroke-width="1"/>
+      <circle cx="174" cy="17" r="3.5" fill="#60a5fa"/>
+      <text x="186" y="21.5" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">FTS5 Full-Text</text>
+
+      <rect x="326" y="0" width="166" height="34" rx="9" fill="#161a23" stroke="#283040" stroke-width="1"/>
+      <circle cx="342" cy="17" r="3.5" fill="#2dd4bf"/>
+      <text x="354" y="21.5" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">Atomic Batches</text>
+
+      <!-- Row 2 -->
+      <rect x="0" y="46" width="234" height="34" rx="9" fill="#161a23" stroke="#283040" stroke-width="1"/>
+      <circle cx="18" cy="63" r="3.5" fill="#fbbf24"/>
+      <text x="30" y="67.5" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">Read-Only Immutable URI</text>
+
+      <rect x="246" y="46" width="246" height="34" rx="9" fill="#161a23" stroke="#283040" stroke-width="1"/>
+      <circle cx="264" cy="63" r="3.5" fill="#c084fc"/>
+      <text x="276" y="67.5" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">NSH capabilities.fs Sandbox</text>
+    </g>
+
+    <!-- Bottom CLI Quick Install Strip -->
+    <g transform="translate(56, 366)">
+      <rect width="492" height="38" rx="10" fill="#0b0d12" stroke="#252c3a" stroke-width="1"/>
+      <text x="16" y="24" fill="#a9d63f" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">$</text>
+      <text x="32" y="24" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">nsh add github:honsunrise/nsh-sqlite --tag v0.1.0</text>
+    </g>
+
+    <!-- ==================== RIGHT COLUMN: ARCHITECTURE CARD ==================== -->
+
+    <g transform="translate(592, 34)">
+      <!-- Outer panel -->
+      <rect width="556" height="372" rx="16" fill="url(#panel-bg)" stroke="#283042" stroke-width="1.2"/>
+
+      <!-- Panel top bar -->
+      <circle cx="22" cy="22" r="4.5" fill="#334155"/>
+      <circle cx="38" cy="22" r="4.5" fill="#334155"/>
+      <circle cx="54" cy="22" r="4.5" fill="#334155"/>
+      <text x="534" y="26" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.6">DUAL-BACKEND ARCHITECTURE</text>
+      <line x1="0" y1="42" x2="556" y2="42" stroke="#232938" stroke-width="1"/>
+
+      <!-- Layer 1: App Surface -->
+      <g transform="translate(24, 58)">
+        <rect width="508" height="58" rx="11" fill="#11151e" stroke="#2d3648" stroke-width="1"/>
+        <rect x="12" y="14" width="6" height="30" rx="3" fill="#a9d63f"/>
+        <text x="30" y="27" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">NSH App (TSX / Rust)</text>
+        <text x="30" y="45" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Database.open("${dataDir}/app.sqlite", { wal: true })</text>
+        <rect x="424" y="16" width="70" height="24" rx="6" fill="#a9d63f" fill-opacity="0.14" stroke="#a9d63f" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="459" y="32" text-anchor="middle" fill="#c6ee64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">1 API</text>
+      </g>
+
+      <!-- Connector 1 -> 2 -->
+      <line x1="278" y1="116" x2="278" y2="138" stroke="#475569" stroke-width="1.5"/>
+      <polygon points="274,134 282,134 278,140" fill="#a9d63f"/>
+
+      <!-- Layer 2: Security & Capability Gate -->
+      <g transform="translate(24, 140)">
+        <rect width="508" height="44" rx="10" fill="#181524" stroke="#3f3360" stroke-width="1"/>
+        <text x="16" y="26.5" fill="#e9d5ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Capability Gate</text>
+        <text x="492" y="26.5" text-anchor="end" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8">capabilities.fs.{read,write} · Symlink &amp; PRAGMA Guard</text>
+      </g>
+
+      <!-- Branching Connectors 2 -> 3 -->
+      <path d="M278 184 L278 196 L146 196 L146 210" stroke="#4f86f7" stroke-opacity="0.75" stroke-width="1.5" fill="none"/>
+      <polygon points="142,206 150,206 146,212" fill="#60a5fa"/>
+
+      <path d="M278 184 L278 196 L410 196 L410 210" stroke="#2dd4bf" stroke-opacity="0.75" stroke-width="1.5" fill="none"/>
+      <polygon points="406,206 414,206 410,212" fill="#2dd4bf"/>
+
+      <!-- Layer 3: Two Selectable Engine Cards -->
+      <!-- Left: Official SQLite -->
+      <g transform="translate(24, 212)">
+        <rect width="246" height="92" rx="12" fill="url(#sqlite-card)" stroke="#355188" stroke-width="1.2"/>
+        <text x="16" y="27" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700">Official SQLite</text>
+        <rect x="168" y="12" width="64" height="20" rx="6" fill="#4f86f7" fill-opacity="0.2" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1"/>
+        <text x="200" y="25.5" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">default</text>
+
+        <text x="16" y="50" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">--features sqlite</text>
+        <text x="16" y="72" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">rusqlite bundled · SQLite 3.54</text>
+      </g>
+
+      <!-- Right: Turso Engine -->
+      <g transform="translate(286, 212)">
+        <rect width="246" height="92" rx="12" fill="url(#turso-card)" stroke="#246164" stroke-width="1.2"/>
+        <text x="16" y="27" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700">Turso Engine</text>
+        <rect x="158" y="12" width="74" height="20" rx="6" fill="#2dd4bf" fill-opacity="0.18" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1"/>
+        <text x="195" y="25.5" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">pure Rust</text>
+
+        <text x="16" y="50" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">--features turso</text>
+        <text x="16" y="72" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">turso 0.8 · Zero C dependencies</text>
+      </g>
+
+      <!-- Converging Connectors 3 -> 4 -->
+      <path d="M146 304 L146 316 L278 316 L278 324" stroke="#475569" stroke-width="1.3" fill="none"/>
+      <path d="M410 304 L410 316 L278 316" stroke="#475569" stroke-width="1.3" fill="none"/>
+
+      <!-- Layer 4: Storage Footer -->
+      <g transform="translate(24, 324)">
+        <rect width="508" height="32" rx="8" fill="#0d1017" stroke="#252c3a" stroke-width="1"/>
+        <text x="254" y="20.5" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">app.sqlite (+ -wal / -shm)  ·  :memory:  ·  mode=ro&amp;immutable=1</text>
+      </g>
+    </g>
+
+    <!-- Outer crisp border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="21.25" stroke="#283040" stroke-width="1.5"/>
+  </g>
+</svg>
