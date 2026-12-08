@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="nsh-sqlite — Dual-Backend Embedded SQLite Module for Native Shell" width="100%" />
+  <img src="https://raw.githubusercontent.com/honsunrise/nsh-sqlite/main/assets/hero-banner.svg" alt="nsh-sqlite — Dual-Backend Embedded SQLite Module for Native Shell" width="100%" />
 </p>
 
 <p align="center">
+  <a href="https://crates.io/crates/nsh-sqlite"><img src="https://img.shields.io/crates/v/nsh-sqlite?color=a9d63f&labelColor=15161a" alt="crates.io" /></a>
   <a href="https://nsh.dev"><img src="https://img.shields.io/badge/NSH-0.8.1-a9d63f?labelColor=15161a" alt="NSH 0.8.1" /></a>
   <img src="https://img.shields.io/badge/backends-SQLite%20%7C%20Turso-4f86f7?labelColor=15161a" alt="Backends: SQLite | Turso" />
   <img src="https://img.shields.io/badge/features-WAL%20%C2%B7%20FTS5%20%C2%B7%20Immutable-2dd4bf?labelColor=15161a" alt="WAL, FTS5, Immutable" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-94a3b8?labelColor=15161a" alt="MIT License" /></a>
+  <a href="https://github.com/honsunrise/nsh-sqlite/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-94a3b8?labelColor=15161a" alt="MIT License" /></a>
 </p>
 
 ---
@@ -19,7 +20,10 @@ Reusable Native Shell module (`nshm`) providing embedded SQLite storage for NSH 
 ## Install in an NSH App
 
 ```sh
-# From GitHub (pinned release tag)
+# From crates.io
+nsh add nsh-sqlite
+
+# Or from GitHub (pinned release tag)
 nsh add github:honsunrise/nsh-sqlite --tag v0.1.0
 
 # Or local path dependency during development
