@@ -1,7 +1,8 @@
 [package]
 name = "nsh-sqlite"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+rust-version = "1.97"
 description = "Reusable Native Shell module (nshm) for SQLite with selectable official SQLite (rusqlite) and Turso (pure-Rust) backends"
 license = "MIT"
 readme = "README.md"
@@ -9,6 +10,16 @@ homepage = "https://github.com/honsunrise/nsh-sqlite"
 repository = "https://github.com/honsunrise/nsh-sqlite"
 keywords = ["nsh", "nshm", "sqlite", "turso", "database"]
 categories = ["database", "gui"]
+exclude = [
+  ".clippy.toml",
+  ".github/*",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "devenv.lock",
+  "devenv.nix",
+  "devenv.yaml",
+  "rust-toolchain.toml",
+]
 
 [features]
 default = ["nsh", "sqlite"]
@@ -22,7 +33,9 @@ turso = ["dep:turso"]
 [dependencies]
 nsh-core = { version = "0.11.1", optional = true }
 rusqlite = { version = "0.43.0", features = ["bundled"], optional = true }
-turso = { version = "0.8.4", default-features = false, features = ["fts"], optional = true }
+turso = { version = "0.8.4", default-features = false, features = [
+  "fts",
+], optional = true }
 
 [dev-dependencies]
 tempfile = "3"
