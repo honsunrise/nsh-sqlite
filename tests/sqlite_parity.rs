@@ -4,8 +4,7 @@
 //! `--no-default-features --features turso` (`turso`).
 
 use nsh_sqlite::{
-    Database, OpenOptions, PragmaResult, PragmaValue, SqlStatement, SqlValue, SqliteError,
-    backend_info,
+    Database, OpenOptions, PragmaResult, PragmaValue, SqlStatement, SqlValue, SqliteError, backend_info,
 };
 
 #[test]
@@ -58,7 +57,10 @@ fn crud_types_and_blobs_in_memory() {
     assert_eq!(inserted.last_insert_row_id, 1);
 
     let row = db
-        .query_one("SELECT id, name, score, active, payload, note FROM items WHERE id = ?1", &[SqlValue::from(1)])
+        .query_one(
+            "SELECT id, name, score, active, payload, note FROM items WHERE id = ?1",
+            &[SqlValue::from(1)],
+        )
         .expect("query_one")
         .expect("row must exist");
 
@@ -82,7 +84,9 @@ fn crud_types_and_blobs_in_memory() {
         .expect("update");
     assert_eq!(updated.changes, 1);
 
-    let rows = db.query("SELECT name, active FROM items", &[]).expect("query all");
+    let rows = db
+        .query("SELECT name, active FROM items", &[])
+        .expect("query all");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].get("name").and_then(SqlValue::as_str), Some("beta"));
     assert_eq!(rows[0].get("active").and_then(SqlValue::as_i64), Some(0));
@@ -102,8 +106,11 @@ fn transactions_commit_rollback_and_atomic_batch() {
 
     // Commit
     db.begin().expect("begin");
-    db.execute("INSERT INTO kv (k, v) VALUES (?1, ?2)", &[SqlValue::from("a"), SqlValue::from("1")])
-        .expect("insert a");
+    db.execute(
+        "INSERT INTO kv (k, v) VALUES (?1, ?2)",
+        &[SqlValue::from("a"), SqlValue::from("1")],
+    )
+    .expect("insert a");
     db.commit().expect("commit");
     assert_eq!(
         db.query_one("SELECT v FROM kv WHERE k = 'a'", &[])
@@ -114,8 +121,11 @@ fn transactions_commit_rollback_and_atomic_batch() {
 
     // Rollback
     db.begin().expect("begin");
-    db.execute("INSERT INTO kv (k, v) VALUES (?1, ?2)", &[SqlValue::from("b"), SqlValue::from("2")])
-        .expect("insert b");
+    db.execute(
+        "INSERT INTO kv (k, v) VALUES (?1, ?2)",
+        &[SqlValue::from("b"), SqlValue::from("2")],
+    )
+    .expect("insert b");
     db.rollback().expect("rollback");
     assert!(
         db.query_one("SELECT v FROM kv WHERE k = 'b'", &[])
@@ -278,10 +288,7 @@ fn file_wal_readonly_immutable_and_close_semantics() {
 
     // Invalid SQL returns a clean error (never panics)
     let mut mem = Database::open_in_memory().expect("open");
-    assert!(matches!(
-        mem.exec("SELECT FROM WHERE ???"),
-        Err(SqliteError::Engine { .. })
-    ));
+    assert!(matches!(mem.exec("SELECT FROM WHERE ???"), Err(SqliteError::Engine { .. })));
 }
 
 #[test]
@@ -318,8 +325,5 @@ fn fts5_search_when_supported() {
         )
         .expect("fts5 query");
     assert_eq!(hits.len(), 1);
-    assert_eq!(
-        hits[0].get("title").and_then(SqlValue::as_str),
-        Some("OpenCode NSH")
-    );
+    assert_eq!(hits[0].get("title").and_then(SqlValue::as_str), Some("OpenCode NSH"));
 }

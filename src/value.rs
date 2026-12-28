@@ -181,9 +181,7 @@ impl SqlRow {
 
     /// Returns the value of column `name`, if present.
     pub fn get(&self, name: &str) -> Option<&SqlValue> {
-        self.columns
-            .iter()
-            .find_map(|(k, v)| (k == name).then_some(v))
+        self.columns.iter().find_map(|(k, v)| (k == name).then_some(v))
     }
 
     /// Returns the underlying `(name, value)` slice.
@@ -282,7 +280,7 @@ impl PragmaResult {
                 } else {
                     Self::Row(row)
                 }
-            }
+            },
             _ => Self::Rows(rows),
         }
     }
@@ -309,33 +307,27 @@ mod nsh_conversions {
         fn from_js(value: JsIn<'_>) -> Result<Self, PropError> {
             match value.kind() {
                 JsKind::Null | JsKind::Undefined => Ok(SqlValue::Null),
-                JsKind::Bool => Ok(SqlValue::Bool(
-                    value
-                        .as_bool()
-                        .ok_or_else(|| value.expected("a boolean"))?,
-                )),
+                JsKind::Bool => {
+                    Ok(SqlValue::Bool(value.as_bool().ok_or_else(|| value.expected("a boolean"))?))
+                },
                 JsKind::Number => {
-                    let n = value
-                        .as_number()
-                        .ok_or_else(|| value.expected("a number"))?;
+                    let n = value.as_number().ok_or_else(|| value.expected("a number"))?;
                     if n.is_finite() && n.fract() == 0.0 && n.abs() <= MAX_SAFE_INT {
                         Ok(SqlValue::Integer(n as i64))
                     } else {
                         Ok(SqlValue::Real(n))
                     }
-                }
-                JsKind::String => Ok(SqlValue::Text(
-                    value
-                        .as_string()
-                        .ok_or_else(|| value.expected("a string"))?,
-                )),
+                },
+                JsKind::String => {
+                    Ok(SqlValue::Text(value.as_string().ok_or_else(|| value.expected("a string"))?))
+                },
                 JsKind::Object => {
                     if let Some(bytes) = value.as_bytes() {
                         Ok(SqlValue::Blob(bytes))
                     } else {
                         Err(value.expected("null, a number, a string, a boolean, or a Uint8Array"))
                     }
-                }
+                },
                 _ => Err(value.expected("null, a number, a string, a boolean, or a Uint8Array")),
             }
         }
@@ -390,19 +382,15 @@ mod nsh_conversions {
         fn from_js(value: JsIn<'_>) -> Result<Self, PropError> {
             match value.kind() {
                 JsKind::String => Ok(PragmaValue::String(
-                    value
-                        .as_string()
-                        .ok_or_else(|| value.expected("a string"))?,
+                    value.as_string().ok_or_else(|| value.expected("a string"))?,
                 )),
                 JsKind::Number => {
-                    let n = value
-                        .as_number()
-                        .ok_or_else(|| value.expected("a number"))?;
+                    let n = value.as_number().ok_or_else(|| value.expected("a number"))?;
                     if !n.is_finite() {
                         return Err(value.expected("a finite number"));
                     }
                     Ok(PragmaValue::Number(n))
-                }
+                },
                 _ => Err(value.expected("a string or number")),
             }
         }

@@ -4,12 +4,9 @@ use std::path::{Component, Path, PathBuf};
 
 use nsh_core::prelude::*;
 
-use crate::{
-    error::SqliteError,
-    value::{
-        BackendInfo, ExecResult, OpenOptions, PragmaResult, PragmaValue, SqlRow, SqlStatement,
-        SqlValue,
-    },
+use crate::error::SqliteError;
+use crate::value::{
+    BackendInfo, ExecResult, OpenOptions, PragmaResult, PragmaValue, SqlRow, SqlStatement, SqlValue,
 };
 
 /// Top-level module functions exported from `"nsh-sqlite"`.
@@ -127,10 +124,7 @@ impl Database {
     /// Executes multiple parameterized statements atomically inside a single transaction.
     ///
     /// Rolls back automatically if any statement fails.
-    pub fn batch(
-        &mut self,
-        statements: Vec<SqlStatement>,
-    ) -> std::result::Result<Vec<ExecResult>, JsError> {
+    pub fn batch(&mut self, statements: Vec<SqlStatement>) -> std::result::Result<Vec<ExecResult>, JsError> {
         self.inner.batch(&statements).map_err(Into::into)
     }
 
@@ -201,9 +195,7 @@ fn authorize_path(sys: &System, path: &str, write: bool) -> std::result::Result<
         let mut base = root.1.clone();
         let mut rel = relative;
         if let Some(host) = &host_roots {
-            let Some((h_root, h_rel)) = host
-                .iter()
-                .find_map(|h| in_root(&candidate, h).map(|r| (h, r)))
+            let Some((h_root, h_rel)) = host.iter().find_map(|h| in_root(&candidate, h).map(|r| (h, r)))
             else {
                 continue;
             };
@@ -226,11 +218,7 @@ fn authorize_path(sys: &System, path: &str, write: bool) -> std::result::Result<
     .into())
 }
 
-fn expand_requested_path(
-    sys: &System,
-    path: &str,
-    data_dir: &Path,
-) -> std::result::Result<PathBuf, JsError> {
+fn expand_requested_path(sys: &System, path: &str, data_dir: &Path) -> std::result::Result<PathBuf, JsError> {
     if !path.starts_with("${") {
         return Ok(PathBuf::from(path));
     }
@@ -238,13 +226,11 @@ fn expand_requested_path(
         let (head, tail) = path.split_at(path.find('}').map_or(path.len(), |end| end + 1));
         let climbs = tail.split('/').any(|part| part == "..");
         match sys.paths.resolve_root(head, data_dir) {
-            Ok(anchor) if climbs && tail.starts_with('/') && !tail.contains(['\0', '*']) => {
-                Ok(anchor.join(
-                    tail.split('/')
-                        .filter(|part| !part.is_empty())
-                        .collect::<PathBuf>(),
-                ))
-            }
+            Ok(anchor) if climbs && tail.starts_with('/') && !tail.contains(['\0', '*']) => Ok(anchor.join(
+                tail.split('/')
+                    .filter(|part| !part.is_empty())
+                    .collect::<PathBuf>(),
+            )),
             _ => Err(JsError::Type(error)),
         }
     })
@@ -291,7 +277,7 @@ fn lexical(path: &Path) -> PathBuf {
     let mut out = PathBuf::new();
     for component in path.components() {
         match component {
-            Component::CurDir => {}
+            Component::CurDir => {},
             Component::ParentDir => {
                 if !matches!(
                     out.components().next_back(),
@@ -299,7 +285,7 @@ fn lexical(path: &Path) -> PathBuf {
                 ) {
                     out.pop();
                 }
-            }
+            },
             other => out.push(other.as_os_str()),
         }
     }
@@ -320,10 +306,8 @@ fn in_root(path: &Path, (expanded, canonical): &(PathBuf, PathBuf)) -> Option<Pa
 mod tests {
     use std::sync::Arc;
 
-    use nsh_core::{
-        access::{Access, Capabilities, FileGrants, TrustedPaths},
-        element::{Quotas, System},
-    };
+    use nsh_core::access::{Access, Capabilities, FileGrants, TrustedPaths};
+    use nsh_core::element::{Quotas, System};
 
     use super::*;
 
@@ -338,12 +322,7 @@ mod tests {
         paths.plugin_dir = Some(root.to_path_buf());
         paths.home_dir = Some(root.to_path_buf());
         paths.cache_dir = Some(root.join("cache"));
-        System::new(
-            Arc::new(access),
-            Some(root.join("data")),
-            paths,
-            Quotas::default(),
-        )
+        System::new(Arc::new(access), Some(root.join("data")), paths, Quotas::default())
     }
 
     #[test]
@@ -360,11 +339,7 @@ mod tests {
         std::fs::create_dir_all(dir.path().join("data")).unwrap();
         std::fs::create_dir_all(dir.path().join("readonly")).unwrap();
 
-        let sys = test_system(
-            dir.path(),
-            vec!["${dataDir}", "${homeDir}/readonly"],
-            vec!["${dataDir}"],
-        );
+        let sys = test_system(dir.path(), vec!["${dataDir}", "${homeDir}/readonly"], vec!["${dataDir}"]);
 
         // Writable inside ${dataDir} succeeds
         let ok_write = authorize_path(&sys, "${dataDir}/opencode.sqlite", true).unwrap();

@@ -1,22 +1,16 @@
 //! Pure-Rust SQLite-compatible backend powered by `turso` (Limbo / Turso Database).
 
-use std::{
-    future::Future,
-    path::Path,
-    pin::pin,
-    sync::{
-        Arc, OnceLock,
-        atomic::{AtomicBool, Ordering},
-    },
-    task::{Context, Poll, Wake, Waker},
-    time::Duration,
-};
+use std::future::Future;
+use std::path::Path;
+use std::pin::pin;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, OnceLock};
+use std::task::{Context, Poll, Wake, Waker};
+use std::time::Duration;
 
-use crate::{
-    backend::{Backend, Connection},
-    error::{Result, SqliteError},
-    value::{BackendInfo, ExecResult, OpenOptions, SqlRow, SqlValue},
-};
+use crate::backend::{Backend, Connection};
+use crate::error::{Result, SqliteError};
+use crate::value::{BackendInfo, ExecResult, OpenOptions, SqlRow, SqlValue};
 
 /// Turso pure-Rust SQLite-compatible engine driver.
 pub struct TursoBackend;
@@ -63,8 +57,7 @@ impl Backend for TursoBackend {
             }
         }
 
-        let db = block_on(turso::Builder::new_local(path).read_only(read_only).build())
-            .map_err(map_err)?;
+        let db = block_on(turso::Builder::new_local(path).read_only(read_only).build()).map_err(map_err)?;
         let conn = db.connect().map_err(map_err)?;
 
         if !read_only && busy_timeout_ms > 0 {
@@ -93,10 +86,7 @@ struct TursoConnection {
 
 impl TursoConnection {
     fn conn(&self) -> Result<&turso::Connection> {
-        self.state
-            .as_ref()
-            .map(|s| &s.conn)
-            .ok_or(SqliteError::Closed)
+        self.state.as_ref().map(|s| &s.conn).ok_or(SqliteError::Closed)
     }
 }
 
@@ -195,10 +185,8 @@ fn probe_turso_info() -> (String, bool) {
     })
     .unwrap_or_else(|_| "turso-0.8.4".to_owned());
 
-    let fts5 = block_on(
-        conn.execute_batch("CREATE VIRTUAL TABLE _nsh_fts5_probe USING fts5(content);"),
-    )
-    .is_ok();
+    let fts5 =
+        block_on(conn.execute_batch("CREATE VIRTUAL TABLE _nsh_fts5_probe USING fts5(content);")).is_ok();
 
     (version, fts5)
 }
@@ -232,7 +220,7 @@ fn block_on<F: Future>(future: F) -> F::Output {
                 if !flag.0.load(Ordering::Acquire) {
                     std::thread::yield_now();
                 }
-            }
+            },
         }
     }
 }

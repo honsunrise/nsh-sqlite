@@ -18,12 +18,9 @@ pub mod error;
 pub mod nsh_api;
 pub mod value;
 
-pub use crate::{
-    error::{Result, SqliteError},
-    value::{
-        BackendInfo, ExecResult, OpenOptions, PragmaResult, PragmaValue, SqlRow, SqlStatement,
-        SqlValue,
-    },
+pub use crate::error::{Result, SqliteError};
+pub use crate::value::{
+    BackendInfo, ExecResult, OpenOptions, PragmaResult, PragmaValue, SqlRow, SqlStatement, SqlValue,
 };
 
 /// Returns metadata describing the active SQLite backend (`engine`, `version`, `fts5`).
@@ -131,7 +128,7 @@ impl Database {
                 Err(err) => {
                     let _ = self.rollback();
                     return Err(err);
-                }
+                },
             }
         }
         self.commit()?;

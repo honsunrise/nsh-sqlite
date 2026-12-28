@@ -65,10 +65,7 @@ impl fmt::Display for SqliteError {
                 message,
                 code: Some(code),
             } => write!(f, "{code}: {message}"),
-            Self::Engine {
-                message,
-                code: None,
-            } => f.write_str(message),
+            Self::Engine { message, code: None } => f.write_str(message),
             Self::Unsupported(msg) => f.write_str(msg),
         }
     }
@@ -84,15 +81,9 @@ impl From<SqliteError> for nsh_core::prelude::JsError {
     fn from(err: SqliteError) -> Self {
         use nsh_core::prelude::JsError;
         match err {
-            SqliteError::Closed => {
-                JsError::Error("database is closed".into()).with_code("ERR_SQLITE_CLOSED")
-            }
-            SqliteError::InvalidArgument(msg) => {
-                JsError::Type(msg).with_code("ERR_SQLITE_INVALID_ARGUMENT")
-            }
-            SqliteError::AccessDenied { message, path } => {
-                JsError::access_denied(message, "fs", path)
-            }
+            SqliteError::Closed => JsError::Error("database is closed".into()).with_code("ERR_SQLITE_CLOSED"),
+            SqliteError::InvalidArgument(msg) => JsError::Type(msg).with_code("ERR_SQLITE_INVALID_ARGUMENT"),
+            SqliteError::AccessDenied { message, path } => JsError::access_denied(message, "fs", path),
             SqliteError::Engine { message, code } => {
                 let mut js = JsError::Error(message);
                 if let Some(code) = code {
@@ -101,10 +92,8 @@ impl From<SqliteError> for nsh_core::prelude::JsError {
                     js = js.with_code("ERR_SQLITE_ERROR");
                 }
                 js
-            }
-            SqliteError::Unsupported(msg) => {
-                JsError::Error(msg).with_code("ERR_SQLITE_UNSUPPORTED")
-            }
+            },
+            SqliteError::Unsupported(msg) => JsError::Error(msg).with_code("ERR_SQLITE_UNSUPPORTED"),
         }
     }
 }

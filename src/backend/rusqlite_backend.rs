@@ -1,14 +1,15 @@
 //! Official SQLite backend powered by `rusqlite` (bundled SQLite with FTS5).
 
-use std::{path::Path, sync::OnceLock, time::Duration};
+use std::path::Path;
+use std::sync::OnceLock;
+use std::time::Duration;
 
-use rusqlite::{OpenFlags, params_from_iter, types::Value as RusqliteValue, types::ValueRef};
+use rusqlite::types::{Value as RusqliteValue, ValueRef};
+use rusqlite::{OpenFlags, params_from_iter};
 
-use crate::{
-    backend::{Backend, Connection, encode_sqlite_uri_path},
-    error::{Result, SqliteError},
-    value::{BackendInfo, ExecResult, OpenOptions, SqlRow, SqlValue},
-};
+use crate::backend::{Backend, Connection, encode_sqlite_uri_path};
+use crate::error::{Result, SqliteError};
+use crate::value::{BackendInfo, ExecResult, OpenOptions, SqlRow, SqlValue};
 
 /// Official C SQLite driver via `rusqlite` (bundled).
 pub struct RusqliteBackend;
@@ -115,9 +116,7 @@ impl Connection for RusqliteConnection {
         let mut stmt = conn.prepare(sql).map_err(map_err)?;
         let col_names: Vec<String> = stmt.column_names().map(str::to_owned).collect();
         let bound: Vec<RusqliteValue> = params.iter().map(to_rusqlite_value).collect();
-        let mut rows_iter = stmt
-            .query(params_from_iter(bound.iter()))
-            .map_err(map_err)?;
+        let mut rows_iter = stmt.query(params_from_iter(bound.iter())).map_err(map_err)?;
         let mut out = Vec::new();
         while let Some(row) = rows_iter.next().map_err(map_err)? {
             let mut cols = Vec::with_capacity(col_names.len());
