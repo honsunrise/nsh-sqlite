@@ -37,17 +37,17 @@ impl Backend for RusqliteBackend {
         let conn = if path == ":memory:" {
             rusqlite::Connection::open_in_memory().map_err(map_err)?
         } else {
-            if !read_only && create {
-                if let Some(parent) = Path::new(path).parent()
-                    && !parent.as_os_str().is_empty()
-                {
-                    std::fs::create_dir_all(parent).map_err(|e| {
-                        SqliteError::engine(
-                            format!("failed to create parent directory {}: {e}", parent.display()),
-                            Some("SQLITE_CANTOPEN".to_owned()),
-                        )
-                    })?;
-                }
+            if !read_only
+                && create
+                && let Some(parent) = Path::new(path).parent()
+                && !parent.as_os_str().is_empty()
+            {
+                std::fs::create_dir_all(parent).map_err(|e| {
+                    SqliteError::engine(
+                        format!("failed to create parent directory {}: {e}", parent.display()),
+                        Some("SQLITE_CANTOPEN".to_owned()),
+                    )
+                })?;
             }
 
             if immutable {
@@ -113,7 +113,7 @@ impl Connection for RusqliteConnection {
     fn query(&mut self, sql: &str, params: &[SqlValue]) -> Result<Vec<SqlRow>> {
         let conn = self.conn()?;
         let mut stmt = conn.prepare(sql).map_err(map_err)?;
-        let col_names: Vec<String> = stmt.column_names().into_iter().map(str::to_owned).collect();
+        let col_names: Vec<String> = stmt.column_names().map(str::to_owned).collect();
         let bound: Vec<RusqliteValue> = params.iter().map(to_rusqlite_value).collect();
         let mut rows_iter = stmt
             .query(params_from_iter(bound.iter()))

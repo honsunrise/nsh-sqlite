@@ -337,6 +337,7 @@ mod tests {
         let mut paths = TrustedPaths::default();
         paths.plugin_dir = Some(root.to_path_buf());
         paths.home_dir = Some(root.to_path_buf());
+        paths.cache_dir = Some(root.join("cache"));
         System::new(
             Arc::new(access),
             Some(root.join("data")),
@@ -386,5 +387,24 @@ mod tests {
         let sys = test_system(dir.path(), vec!["${dataDir}"], vec!["${dataDir}"]);
         let resolved = authorize_path(&sys, "${dataDir}/opencode.sqlite", true).unwrap();
         assert!(resolved.ends_with("opencode.sqlite"));
+    }
+
+    #[test]
+    fn cache_dir_placeholder_is_authorized_when_granted() {
+        let dir = tempfile::tempdir().unwrap();
+        let sys = test_system(dir.path(), vec!["${cacheDir}"], vec!["${cacheDir}"]);
+        let resolved = authorize_path(&sys, "${cacheDir}/index.sqlite", true).unwrap();
+        assert!(resolved.ends_with("index.sqlite"));
+        assert!(authorize_path(&sys, "${cacheDir}/../escape.sqlite", true).is_err());
+    }
+
+    #[test]
+    fn native_module_registry_exports_sqlite_api() {
+        let desc = nsh_core::element::description::Description::of(&[crate::registry()]);
+        assert_eq!(desc.sets.len(), 1);
+        let set = &desc.sets[0];
+        assert_eq!(set.specifier, "nsh-sqlite");
+        assert!(set.exports.iter().any(|e| e.name == "backendInfo"));
+        assert!(set.exports.iter().any(|e| e.name == "Database"));
     }
 }

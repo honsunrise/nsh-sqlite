@@ -20,7 +20,7 @@ sqlite = ["dep:rusqlite"]
 turso = ["dep:turso"]
 
 [dependencies]
-nsh-core = { version = "0.8.1", optional = true }
+nsh-core = { version = "0.11.1", optional = true }
 rusqlite = { version = "0.43.0", features = ["bundled"], optional = true }
 turso = { version = "0.8.4", default-features = false, features = ["fts"], optional = true }
 
