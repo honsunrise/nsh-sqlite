@@ -1,0 +1,24 @@
+include = [
+  "Cargo.toml",
+  "rust-toolchain.toml",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+]
+
+[formatting]
+reorder_keys = false
+
+[[rule]]
+include = ["Cargo.toml"]
+keys = [
+  "workspace.dependencies",
+  "dependencies",
+  "target.*.dependencies",
+  "target.*.dev-dependencies",
+  "dev-dependencies",
+  "build-dependencies",
+]
+
+[rule.formatting]
+reorder_keys = true

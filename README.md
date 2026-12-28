@@ -121,6 +121,21 @@ legacy.close();
 
 Supported `SqlValue` types: `null | number | string | boolean | Uint8Array`.
 
+## Development
+
+This repository uses [devenv](https://devenv.sh/) (2.x native shell) with pinned Rust, nightly `rustfmt`, `taplo`, and [`nsh-nix`](https://github.com/honsunrise/nsh-nix):
+
+```sh
+# Enter the development shell
+devenv shell
+
+# Check formatting, Clippy, both backends (SQLite and Turso), and docs
+devenv shell rust-check
+
+# Format TOML and Rust sources
+devenv shell -- bash -c 'taplo format && cargo fmt --all'
+```
+
 ## License
 
 MIT
