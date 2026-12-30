@@ -3,11 +3,11 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1798398955,
-        "narHash": "sha256-/Hrqw0rXPnVhd+jzMfaOGTacF7LYdmaIdjuhVIei3CU=",
+        "lastModified": 1798640119,
+        "narHash": "sha256-Xc/Fg8czK3n5pi8j2/1BFevcq7QFnzh6EIM45sRp2Es=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "3e7e6941e0ce0fb4754a0c25e6523a25665cc142",
+        "rev": "f1c52ba49db3ad0eb9d8005912b506da4ce61fd6",
         "type": "github"
       },
       "original": {
@@ -62,11 +62,11 @@
         "nsh-src": "nsh-src"
       },
       "locked": {
-        "lastModified": 1798444011,
-        "narHash": "sha256-Ea1jmQieefB+TgmWKGrsXcANZz2RC4RztZB2ZVa3Hlc=",
+        "lastModified": 1798645733,
+        "narHash": "sha256-mm28tSBPCQF93GZ+767AnQND5ivds8ZbrncVxfOojLY=",
         "owner": "honsunrise",
         "repo": "nsh-nix",
-        "rev": "eef5e9666c8116d22bc5a823b6ff59aa0b6a3dd5",
+        "rev": "10c35e5b9bfc007d988040105c1f055f3bb17e90",
         "type": "github"
       },
       "original": {
@@ -78,11 +78,11 @@
     "nsh-dev-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798437548,
-        "narHash": "sha256-drrWOCqgt/gBLOAH4vdJhwPWAQMltjSyK9+Jzo3EYUw=",
+        "lastModified": 1798643501,
+        "narHash": "sha256-61/KNmJkqlRbpYegEAUqZ9LrRx4x98zGwArOoDY1hP8=",
         "owner": "longbridge",
         "repo": "nsh",
-        "rev": "0fbf258f99a43eedc5a3542e119f756c6dee87ff",
+        "rev": "12a9f9f698041b09c552b0a107144f6dbbc444c7",
         "type": "github"
       },
       "original": {
@@ -94,16 +94,16 @@
     "nsh-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798260611,
-        "narHash": "sha256-rCCVkjWF8jNwOqn7g+SSOx49EC4mjx9pppV0O/pBkMw=",
+        "lastModified": 1798620010,
+        "narHash": "sha256-X2SsW4OnWZo08A7mw5zAN7DxWhz3GchDEBgB2fWAp8E=",
         "owner": "longbridge",
         "repo": "nsh",
-        "rev": "9b9260cd8ce04e797729e424c6188f79715bce85",
+        "rev": "7b4d3a743925613d6b709ed111032741c7f49383",
         "type": "github"
       },
       "original": {
         "owner": "longbridge",
-        "ref": "v0.11.1",
+        "ref": "v0.12.0",
         "repo": "nsh",
         "type": "github"
       }
@@ -123,11 +123,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798360360,
-        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
+        "lastModified": 1798621785,
+        "narHash": "sha256-1jZdLsenuY5nvU7+WCqmy65/XgqZNudenUdmkUj7R/0=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "rev": "dc0ed2f6afc305ab037ef68366c83e51af2ad3bf",
         "type": "github"
       },
       "original": {
