@@ -1,0 +1,9 @@
+[package]
+name = "sqlite-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+nsh-core = { path = $core }
+nsh-sqlite = { path = $module, default-features = false, features = ["sqlite"] }
